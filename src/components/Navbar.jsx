@@ -1,7 +1,24 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { profileData } from '../data/profile';
 
-export const Navbar = ({ darkMode, onToggleTheme, isMenuOpen, onToggleMenu, onCloseMenu, activeSection }) => {
+export const Navbar = ({ isMenuOpen, onToggleMenu, onCloseMenu, activeSection, onReplayIntro }) => {
+  const [scrollProgress, setScrollProgress] = useState(0);
+
+  useEffect(() => {
+    const updateProgress = () => {
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      if (docHeight <= 0) {
+        setScrollProgress(0);
+        return;
+      }
+      setScrollProgress(Math.min(100, Math.max(0, (window.scrollY / docHeight) * 100)));
+    };
+
+    updateProgress();
+    window.addEventListener('scroll', updateProgress, { passive: true });
+    return () => window.removeEventListener('scroll', updateProgress);
+  }, []);
+
   return (
     <header className="site-header">
       <a href="#main-content" className="skip-link">
@@ -10,24 +27,27 @@ export const Navbar = ({ darkMode, onToggleTheme, isMenuOpen, onToggleMenu, onCl
 
       <div className="container nav-container">
         <a href="#hero" className="brand-logo" aria-label={`${profileData.name} - Home`} onClick={onCloseMenu}>
-          <span className="brand-accent">&lt;</span>
+          <span className="brand-pulse" aria-hidden="true" />
+          <span className="brand-accent">[</span>
           <span className="brand-name">{profileData.shortName}</span>
-          <span className="brand-accent">/&gt;</span>
+          <span className="brand-accent">]</span>
         </a>
 
         {/* Desktop Navigation */}
         <nav className="desktop-nav" aria-label="Primary Navigation">
           <ul className="nav-links">
-            {profileData.navLinks.map(({ label, href }) => {
+            {profileData.navLinks.map(({ label, href, code }) => {
               const section = href.replace('#', '');
+              const isActive = activeSection === section;
               return (
                 <li key={section}>
                   <a
                     href={href}
-                    className={`nav-link ${activeSection === section ? 'active' : ''}`}
-                    aria-current={activeSection === section ? 'page' : undefined}
+                    className={`nav-link ${isActive ? 'active' : ''}`}
+                    aria-current={isActive ? 'page' : undefined}
                   >
-                    {label}
+                    <span className="nav-code">{code}</span>
+                    <span>{label}</span>
                   </a>
                 </li>
               );
@@ -39,38 +59,21 @@ export const Navbar = ({ darkMode, onToggleTheme, isMenuOpen, onToggleMenu, onCl
                 rel="noopener noreferrer"
                 className="nav-link nav-resume-link"
               >
-                Resume
+                <span>RESUME.PDF</span>
               </a>
             </li>
           </ul>
         </nav>
 
         <div className="nav-actions">
-          {/* Theme Toggle Button */}
           <button
             type="button"
-            onClick={onToggleTheme}
-            className="theme-toggle-btn"
-            aria-label={darkMode ? 'Switch to light mode' : 'Switch to dark mode'}
-            title={darkMode ? 'Switch to light mode' : 'Switch to dark mode'}
+            onClick={onReplayIntro}
+            className="replay-intro-btn"
+            title="Replay dot convergence intro"
           >
-            {darkMode ? (
-              <svg className="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <circle cx="12" cy="12" r="5" />
-                <line x1="12" y1="1" x2="12" y2="3" />
-                <line x1="12" y1="21" x2="12" y2="23" />
-                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
-                <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
-                <line x1="1" y1="12" x2="3" y2="12" />
-                <line x1="21" y1="12" x2="23" y2="12" />
-                <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
-                <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
-              </svg>
-            ) : (
-              <svg className="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
-              </svg>
-            )}
+            <span className="replay-dot" aria-hidden="true" />
+            <span>REPLAY</span>
           </button>
 
           {/* Mobile Hamburger Toggle */}
@@ -89,6 +92,11 @@ export const Navbar = ({ darkMode, onToggleTheme, isMenuOpen, onToggleMenu, onCl
         </div>
       </div>
 
+      {/* Scroll Progress Hairline */}
+      <div className="nav-progress-track" aria-hidden="true">
+        <div className="nav-progress-fill" style={{ width: `${scrollProgress}%` }} />
+      </div>
+
       {/* Mobile Drawer Menu */}
       <div
         id="mobile-nav-menu"
@@ -97,7 +105,7 @@ export const Navbar = ({ darkMode, onToggleTheme, isMenuOpen, onToggleMenu, onCl
       >
         <nav aria-label="Mobile Navigation">
           <ul className="mobile-nav-links">
-            {profileData.navLinks.map(({ label, href }) => {
+            {profileData.navLinks.map(({ label, href, code }) => {
               const section = href.replace('#', '');
               return (
                 <li key={section}>
@@ -106,7 +114,8 @@ export const Navbar = ({ darkMode, onToggleTheme, isMenuOpen, onToggleMenu, onCl
                     className={`mobile-nav-link ${activeSection === section ? 'active' : ''}`}
                     onClick={onCloseMenu}
                   >
-                    {label}
+                    <span className="nav-code">{code}</span>
+                    <span>{label}</span>
                   </a>
                 </li>
               );
@@ -119,7 +128,8 @@ export const Navbar = ({ darkMode, onToggleTheme, isMenuOpen, onToggleMenu, onCl
                 className="mobile-nav-link"
                 onClick={onCloseMenu}
               >
-                Resume
+                <span className="nav-code">06</span>
+                <span>Resume</span>
               </a>
             </li>
           </ul>
@@ -128,4 +138,5 @@ export const Navbar = ({ darkMode, onToggleTheme, isMenuOpen, onToggleMenu, onCl
     </header>
   );
 };
+
 export default Navbar;

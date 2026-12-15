@@ -1,12 +1,16 @@
 /**
- * Profile & Contact Information
+ * Profile, Architecture Layers & Contact Information
  */
 export const profileData = {
   name: 'Alex Mumina Ndolo',
-  shortName: 'Alex Ndolo',
-  role: 'Frontend Developer & Computer Science Student',
+  shortName: 'ALEX.NDOLO',
+  handle: 'alex-ships',
+  role: 'FULL STACK ENGINEER & Computer Science Student',
+  terminalRole: 'FRONTEND & SYSTEMS ARCHITECT',
   institution: 'Dedan Kimathi University of Technology (DeKUT)',
   location: 'Nairobi, Kenya',
+  coordinates: '1.2921° S, 36.8219° E',
+  availability: 'Available for Projects',
   bioSentences: [
     'Alex Mumina Ndolo is a frontend developer and Computer Science student at Dedan Kimathi University of Technology (DeKUT), based in Nairobi, Kenya.',
     'He builds practical, responsive web tools and intuitive interfaces using HTML, CSS, JavaScript, React, and Vite.',
@@ -27,10 +31,60 @@ export const profileData = {
     resumeUrl: '/resume.html',
   },
   navLinks: [
-    { label: 'About', href: '#about' },
-    { label: 'Skills', href: '#skills' },
-    { label: 'Projects', href: '#projects' },
-    { label: 'Experience', href: '#experience' },
-    { label: 'Contact', href: '#contact' },
+    { label: 'Background', href: '#background', code: '01' },
+    { label: 'Architecture', href: '#architecture', code: '02' },
+    { label: 'Deployments', href: '#deployments', code: '03' },
+    { label: 'Matrix', href: '#matrix', code: '04' },
+    { label: 'Contact', href: '#contact', code: '05' },
+  ],
+  architectureLayers: [
+    {
+      id: 'client-interface',
+      code: 'LAYER.01',
+      name: 'Client & Interface Layer',
+      summary:
+        'Responsive, accessible, offline-capable user interfaces engineered for low-latency interaction and bilingual local usability.',
+      stack: ['React 18', 'Vite', 'Modern CSS', 'PWA / i18n'],
+      metricLabel: 'UI Responsiveness',
+      metricValue: 94,
+      latency: '< 50ms TTI',
+      pattern: 'Component-driven state + offline-first caching',
+    },
+    {
+      id: 'api-service',
+      code: 'LAYER.02',
+      name: 'Service & API Orchestration',
+      summary:
+        'Modular backend services with strict validation, role-based access control, and structured REST endpoints.',
+      stack: ['NestJS', 'Express', 'REST APIs', 'RBAC Auth'],
+      metricLabel: 'API Reliability',
+      metricValue: 86,
+      latency: 'Typed DTOs',
+      pattern: 'Modular controllers, guards & domain services',
+    },
+    {
+      id: 'data-persistence',
+      code: 'LAYER.03',
+      name: 'Data & Persistence Layer',
+      summary:
+        'Relational schema modeling and hybrid local-storage synchronization designed for dependable offline and cloud records.',
+      stack: ['PostgreSQL', 'Prisma ORM', 'localStorage', 'Pandas'],
+      metricLabel: 'Schema Integrity',
+      metricValue: 88,
+      latency: 'ACID + Sync',
+      pattern: 'Type-safe migrations & resilient local persistence',
+    },
+    {
+      id: 'automation-ops',
+      code: 'LAYER.04',
+      name: 'Automation & Edge Delivery',
+      summary:
+        'Event-driven lead pipelines, webhook orchestration, and automated continuous deployment workflows.',
+      stack: ['n8n', 'Webhooks', 'Vercel', 'Git / GitHub'],
+      metricLabel: 'Pipeline Automation',
+      metricValue: 90,
+      latency: 'Zero-Touch CI',
+      pattern: 'Webhook triggers + automated Gmail/Sheets sync',
+    },
   ],
 };

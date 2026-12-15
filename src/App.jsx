@@ -1,32 +1,29 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
+import AmbientParticles from './components/AmbientParticles';
+import IntroSequence from './components/IntroSequence';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
-import About from './components/About';
-import Skills from './components/Skills';
+import Background from './components/Background';
+import ArchitectureLayers from './components/ArchitectureLayers';
 import Projects from './components/Projects';
-import Experience from './components/Experience';
+import SystemsMatrix from './components/SystemsMatrix';
+import ClosingCTA from './components/ClosingCTA';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 
 export const App = () => {
-  const [darkMode, setDarkMode] = useState(() => {
-    const saved = localStorage.getItem('theme');
-    if (saved) return saved === 'dark';
-    return true; // Dark mode by default
-  });
-
+  const [introActive, setIntroActive] = useState(true);
+  const [heroReady, setHeroReady] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('hero');
 
   useEffect(() => {
-    const themeClass = darkMode ? 'dark-theme' : 'light-theme';
-    document.documentElement.className = themeClass;
-    localStorage.setItem('theme', darkMode ? 'dark' : 'light');
-  }, [darkMode]);
+    document.documentElement.className = 'dark-theme';
+  }, []);
 
   // Active section scroll spy
   useEffect(() => {
-    const sections = ['hero', 'about', 'skills', 'projects', 'experience', 'contact'];
+    const sections = ['hero', 'background', 'architecture', 'deployments', 'matrix', 'contact'];
 
     const handleScroll = () => {
       if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 24) {
@@ -34,7 +31,7 @@ export const App = () => {
         return;
       }
 
-      const scrollPosition = window.scrollY + 120;
+      const scrollPosition = window.scrollY + 140;
       for (const sectionId of sections) {
         const el = document.getElementById(sectionId);
         if (el) {
@@ -63,9 +60,16 @@ export const App = () => {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [isMenuOpen]);
 
-  const handleToggleTheme = () => {
-    setDarkMode((prev) => !prev);
-  };
+  const handleIntroComplete = useCallback(() => {
+    setIntroActive(false);
+    setHeroReady(true);
+  }, []);
+
+  const handleReplayIntro = useCallback(() => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    setHeroReady(false);
+    setIntroActive(true);
+  }, []);
 
   const handleToggleMenu = () => {
     setIsMenuOpen((prev) => !prev);
@@ -77,21 +81,25 @@ export const App = () => {
 
   return (
     <div className="portfolio-app">
+      <AmbientParticles />
+
+      <IntroSequence isActive={introActive} onComplete={handleIntroComplete} />
+
       <Navbar
-        darkMode={darkMode}
-        onToggleTheme={handleToggleTheme}
         isMenuOpen={isMenuOpen}
         onToggleMenu={handleToggleMenu}
         onCloseMenu={handleCloseMenu}
         activeSection={activeSection}
+        onReplayIntro={handleReplayIntro}
       />
 
-      <main id="main-content">
-        <Hero />
-        <About />
-        <Skills />
+      <main id="main-content" className="app-main-content">
+        <Hero heroReady={heroReady} />
+        <Background />
+        <ArchitectureLayers />
         <Projects />
-        <Experience />
+        <SystemsMatrix />
+        <ClosingCTA />
         <Contact />
       </main>
 

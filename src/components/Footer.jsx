@@ -9,7 +9,7 @@ export const Footer = () => {
       <div className="container footer-container">
         <div className="footer-left">
           <p className="copyright-text">
-            &copy; {currentYear} <span className="footer-name">{profileData.name}</span>. Built with React & Vite.
+            &copy; {currentYear} <span className="footer-name">{profileData.name}</span> // Built with React &amp; Vite
           </p>
         </div>
 
@@ -23,7 +23,7 @@ export const Footer = () => {
           >
             GitHub
           </a>
-          <span className="footer-sep" aria-hidden="true">•</span>
+          <span className="footer-sep" aria-hidden="true">/</span>
           <a
             href={profileData.contact.linkedin}
             target="_blank"
@@ -33,20 +33,18 @@ export const Footer = () => {
           >
             LinkedIn
           </a>
-          <span className="footer-sep" aria-hidden="true">•</span>
-          <a
-            href={`mailto:${profileData.contact.email}`}
-            className="footer-link"
-          >
+          <span className="footer-sep" aria-hidden="true">/</span>
+          <a href={`mailto:${profileData.contact.email}`} className="footer-link">
             Email
           </a>
-          <span className="footer-sep" aria-hidden="true">•</span>
-          <a href="#hero" className="footer-link">
-            Back to Top
+          <span className="footer-sep" aria-hidden="true">/</span>
+          <a href="#hero" className="footer-link footer-top-link">
+            Top ↑
           </a>
         </div>
       </div>
     </footer>
   );
 };
+
 export default Footer;
