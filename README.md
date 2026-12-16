@@ -1,6 +1,6 @@
 # Alex Mumina Ndolo — Portfolio Website
 
-A personal portfolio website for frontend developer and Computer Science student Alex Mumina Ndolo. Built using **React** with **Vite** and modern CSS tokens (Ocean Palette). Fast, fully responsive (phone first), accessible, and lightweight with zero heavy UI libraries.
+A personal portfolio website for Full Stack Engineer and Computer Science student Alex Mumina Ndolo. Built using **React** with **Vite** and modern CSS tokens (Ocean Palette). Fast, fully responsive (phone first), accessible, and lightweight with zero heavy UI libraries.
 
 ---
 

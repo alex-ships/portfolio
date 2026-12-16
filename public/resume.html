@@ -61,6 +61,21 @@
         box-shadow: 0 8px 24px -8px rgba(15, 23, 42, 0.08);
       }
       h1 { font-size: 2rem; font-weight: 800; letter-spacing: -0.02em; }
+      .resume-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1.25rem;
+      }
+      .resume-avatar {
+        width: 78px;
+        height: 78px;
+        border-radius: 10px;
+        object-fit: cover;
+        object-position: center 20%;
+        border: 2px solid var(--accent);
+        flex-shrink: 0;
+      }
       .role { color: var(--accent); font-weight: 700; font-size: 1.05rem; margin-top: 0.15rem; }
       .contact-line {
         color: var(--muted);
@@ -107,16 +122,19 @@
     </div>
 
     <main class="resume-sheet">
-      <header>
-        <h1>Alex Mumina Ndolo</h1>
-        <p class="role">Frontend Developer &amp; Computer Science Student</p>
-        <div class="contact-line">
-          <span>Nairobi, Kenya</span>
-          <span>+254 725 179 941</span>
-          <a href="mailto:alexmumina611@gmail.com">alexmumina611@gmail.com</a>
-          <a href="https://github.com/alex-ships" target="_blank" rel="noopener noreferrer">github.com/alex-ships</a>
-          <a href="https://www.linkedin.com/in/alex-mumina-68b596407/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <header class="resume-header">
+        <div>
+          <h1>Alex Mumina Ndolo</h1>
+          <p class="role">Full Stack Engineer &amp; Computer Science Student</p>
+          <div class="contact-line">
+            <span>Nairobi, Kenya</span>
+            <span>+254 725 179 941</span>
+            <a href="mailto:alexmumina611@gmail.com">alexmumina611@gmail.com</a>
+            <a href="https://github.com/alex-ships" target="_blank" rel="noopener noreferrer">github.com/alex-ships</a>
+            <a href="https://www.linkedin.com/in/alex-mumina-68b596407/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          </div>
         </div>
+        <img src="/profile.jpg" alt="Alex Mumina Ndolo" class="resume-avatar" />
       </header>
 
       <hr />
@@ -124,7 +142,7 @@
       <section>
         <h2>Summary</h2>
         <p>
-          Frontend developer and Computer Science student at Dedan Kimathi University of Technology (DeKUT), based in Nairobi, Kenya. Experienced in building practical, responsive web applications with React, Vite, JavaScript, and modern CSS, as well as full-stack and workflow systems using NestJS, PostgreSQL, Prisma, and n8n.
+          Full Stack Engineer and Computer Science student at Dedan Kimathi University of Technology (DeKUT), based in Nairobi, Kenya. Experienced in building practical, responsive web applications with React, Vite, JavaScript, and modern CSS, as well as full-stack and workflow systems using NestJS, PostgreSQL, Prisma, and n8n.
         </p>
       </section>
 
@@ -181,7 +199,7 @@
         <div class="item">
           <div class="item-header">
             <span>Software Development Program &mdash; Power Learn Project (PLP) Africa</span>
-            <span class="item-period">2026 &ndash; Present (In Progress)</span>
+            <span class="item-period">2026 (Graduated)</span>
           </div>
           <p>Hands-on training in web technologies, backend API development, collaborative Git workflows, and community technical writing.</p>
         </div>

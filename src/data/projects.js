@@ -4,8 +4,61 @@
  */
 export const projectsData = [
   {
-    id: 'open-brain-management-system',
+    id: 'library-capstone-project',
     code: 'SYS-01',
+    title: 'Library Capstone System',
+    status: 'PRODUCTION',
+    description:
+      'Full-stack library management platform for patrons and librarians featuring live catalog search, genre filtering, JWT auth, borrow tracking, study space booking, and 5-star reviews.',
+    architecture:
+      'NestJS + Prisma + PostgreSQL (Neon) REST API with JWT/bcrypt role-guarded admin routes and a React + Vite client tested with Jest.',
+    impact: 'Full-Stack Capstone (NestJS + Prisma + React)',
+    completion: 100,
+    tags: ['TypeScript', 'React', 'NestJS', 'PostgreSQL', 'Prisma'],
+    liveUrl: 'https://library-capstone-project.vercel.app',
+    githubUrl: 'https://github.com/alex-ships/library-capstone-project',
+    featured: true,
+    category: 'Full Stack',
+  },
+  {
+    id: 'sema-fluent',
+    code: 'SYS-02',
+    title: 'Sema Fluent',
+    badge: 'In Progress',
+    status: 'UNDER DEVELOPMENT',
+    description:
+      'Bilingual Kiswahili and English 1-on-1 language tutoring platform with student and tutor dashboards, session booking, and role-based authentication.',
+    architecture:
+      'React 19 + Vite + Tailwind CSS client powered by React Router, TanStack Query, React Hook Form, Zod validation, and cookie-authenticated API endpoints.',
+    impact: 'Bilingual Tutoring & Booking Platform',
+    completion: 68,
+    tags: ['React 19', 'Vite', 'Tailwind CSS', 'TanStack Query', 'Zod'],
+    liveUrl: 'https://sema-fluent.vercel.app',
+    githubUrl: 'https://github.com/alex-ships/sema-fluent',
+    featured: true,
+    category: 'Full Stack',
+  },
+  {
+    id: 'dress-ecommerce-platform',
+    code: 'SYS-03',
+    title: 'Dress Storefront & E-Commerce',
+    badge: 'In Progress',
+    status: 'UNDER DEVELOPMENT',
+    description:
+      'Online boutique storefront built for browsing, sizing, and purchasing dresses with curated collections, cart state management, and streamlined checkout flows.',
+    architecture:
+      'Full-stack e-commerce architecture with responsive product catalog filtering, inventory-aware cart workflows, and order checkout integration (private repo in active development).',
+    impact: 'Retail Dress Storefront (Active Build)',
+    completion: 55,
+    tags: ['React', 'Vite', 'Full Stack', 'E-Commerce'],
+    liveUrl: null,
+    githubUrl: null,
+    featured: true,
+    category: 'Full Stack',
+  },
+  {
+    id: 'open-brain-management-system',
+    code: 'SYS-04',
     title: 'Open Brain Management System',
     badge: 'In Progress',
     status: 'ACTIVE BUILD',
@@ -23,7 +76,7 @@ export const projectsData = [
   },
   {
     id: 'az-900-practice-coach',
-    code: 'SYS-02',
+    code: 'SYS-05',
     title: 'AZ-900 Practice Coach',
     status: 'PRODUCTION',
     description:
@@ -40,7 +93,7 @@ export const projectsData = [
   },
   {
     id: 'finsoko-duka',
-    code: 'SYS-03',
+    code: 'SYS-06',
     title: 'FinSoko Duka',
     badge: 'PWA',
     status: 'OFFLINE PWA',
@@ -58,7 +111,7 @@ export const projectsData = [
   },
   {
     id: 'finsoko-loan-assistant',
-    code: 'SYS-04',
+    code: 'SYS-07',
     title: 'FinSoko Loan Assistant',
     status: 'PRODUCTION',
     description:
@@ -74,8 +127,42 @@ export const projectsData = [
     category: 'Web App',
   },
   {
+    id: 'inventory-sync',
+    code: 'SYS-08',
+    title: 'Inventory Sync Service',
+    status: 'SHIPPED',
+    description:
+      'Concurrent Go warehouse synchronization service polling upstream stock endpoints on a 5-minute ticker and serving thread-safe JSON inventory queries.',
+    architecture:
+      'Go net/http server with background goroutine polling, sync.Mutex-protected in-memory cache, and 503/404 health-aware query endpoints.',
+    impact: 'Thread-Safe Go Cache & Sync Daemon',
+    completion: 100,
+    tags: ['Go', 'net/http', 'Concurrency', 'REST API'],
+    liveUrl: null,
+    githubUrl: 'https://github.com/alex-ships/inventory-sync',
+    featured: false,
+    category: 'Systems / Go',
+  },
+  {
+    id: 'checkin-kiosk',
+    code: 'SYS-09',
+    title: 'Check-In Kiosk System',
+    status: 'SHIPPED',
+    description:
+      'Modular Go check-in kiosk and badge/receipt printing service engineered for fast visitor intake and hardware printer abstraction.',
+    architecture:
+      'Go modular package design separating core kiosk check-in flows (kiosk.go) from decoupled printer output drivers (printer.go).',
+    impact: 'Modular Go Kiosk & Printer Driver',
+    completion: 100,
+    tags: ['Go', 'Systems Design', 'CLI / Service'],
+    liveUrl: null,
+    githubUrl: 'https://github.com/alex-ships/checkin-kiosk',
+    featured: false,
+    category: 'Systems / Go',
+  },
+  {
     id: 'contact-form-automation',
-    code: 'SYS-05',
+    code: 'SYS-10',
     title: 'Contact Form Automation (n8n)',
     badge: 'Workflow',
     status: 'PIPELINE',
@@ -93,7 +180,7 @@ export const projectsData = [
   },
   {
     id: 'creditscore-ai',
-    code: 'SYS-06',
+    code: 'SYS-11',
     title: 'CreditScore AI',
     status: 'PROTOTYPE',
     description:
@@ -110,7 +197,7 @@ export const projectsData = [
   },
   {
     id: 'quicknotes-app',
-    code: 'SYS-07',
+    code: 'SYS-12',
     title: 'QuickNotes App',
     status: 'SHIPPED',
     description:
@@ -127,7 +214,7 @@ export const projectsData = [
   },
   {
     id: 'kitui-high-school-website',
-    code: 'SYS-08',
+    code: 'SYS-13',
     title: 'Kitui High School Website',
     status: 'SHIPPED',
     description:

@@ -135,51 +135,17 @@ export const Hero = ({ heroReady }) => {
               </div>
 
               <div className="portrait-visual">
-                <svg
-                  className="portrait-svg"
-                  viewBox="0 0 240 240"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                  role="img"
-                  aria-label="Alex Mumina Ndolo architectural portrait monogram"
-                >
-                  <defs>
-                    <linearGradient id="portraitGridGrad" x1="0" y1="0" x2="240" y2="240" gradientUnits="userSpaceOnUse">
-                      <stop offset="0%" stopColor="#ff2e4c" stopOpacity="0.28" />
-                      <stop offset="100%" stopColor="#38bdf8" stopOpacity="0.18" />
-                    </linearGradient>
-                  </defs>
-                  {/* Technical Radar / Grid Rings */}
-                  <rect x="8" y="8" width="224" height="224" rx="4" stroke="rgba(255,255,255,0.08)" strokeWidth="1" />
-                  <circle cx="120" cy="120" r="94" stroke="url(#portraitGridGrad)" strokeWidth="1.2" strokeDasharray="4 4" />
-                  <circle cx="120" cy="120" r="74" stroke="rgba(255, 46, 76, 0.35)" strokeWidth="1" />
-                  {/* Crosshair axes */}
-                  <line x1="120" y1="14" x2="120" y2="34" stroke="#ff2e4c" strokeWidth="1.5" />
-                  <line x1="120" y1="206" x2="120" y2="226" stroke="#ff2e4c" strokeWidth="1.5" />
-                  <line x1="14" y1="120" x2="34" y2="120" stroke="#38bdf8" strokeWidth="1.5" />
-                  <line x1="206" y1="120" x2="226" y2="120" stroke="#38bdf8" strokeWidth="1.5" />
-                  {/* Stylized Silhouette + AN Monogram */}
-                  <circle cx="120" cy="92" r="34" fill="#12121a" stroke="#ff2e4c" strokeWidth="2" />
-                  <path
-                    d="M58 194C58 156 85.7 132 120 132C154.3 132 182 156 182 194"
-                    fill="#12121a"
-                    stroke="rgba(255,255,255,0.2)"
-                    strokeWidth="2"
+                <div className="portrait-photo-frame">
+                  <img
+                    src="/profile.jpg"
+                    alt={profileData.name}
+                    className="portrait-photo"
                   />
-                  <text
-                    x="120"
-                    y="101"
-                    textAnchor="middle"
-                    fill="#f8fafc"
-                    fontSize="26"
-                    fontWeight="700"
-                    fontFamily="'Space Grotesk', sans-serif"
-                    letterSpacing="2"
-                  >
-                    AN
-                  </text>
-                  <circle cx="152" cy="64" r="4" fill="#38bdf8" />
-                </svg>
+                  <span className="portrait-photo-tag" aria-hidden="true">
+                    <span className="portrait-tag-dot" />
+                    <span>IMG // AN-01</span>
+                  </span>
+                </div>
               </div>
 
               <div className="portrait-footer">

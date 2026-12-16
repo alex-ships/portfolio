@@ -6,15 +6,15 @@ export const profileData = {
   shortName: 'ALEX.NDOLO',
   handle: 'alex-ships',
   role: 'FULL STACK ENGINEER & Computer Science Student',
-  terminalRole: 'FRONTEND & SYSTEMS ARCHITECT',
+  terminalRole: 'FULL STACK ENGINEER & SYSTEMS ARCHITECT',
   institution: 'Dedan Kimathi University of Technology (DeKUT)',
   location: 'Nairobi, Kenya',
   coordinates: '1.2921° S, 36.8219° E',
   availability: 'Available for Projects',
   bioSentences: [
-    'Alex Mumina Ndolo is a frontend developer and Computer Science student at Dedan Kimathi University of Technology (DeKUT), based in Nairobi, Kenya.',
+    'Alex Mumina Ndolo is a Full Stack Engineer and Computer Science student at Dedan Kimathi University of Technology (DeKUT), based in Nairobi, Kenya.',
     'He builds practical, responsive web tools and intuitive interfaces using HTML, CSS, JavaScript, React, and Vite.',
-    'He also engineers full-stack solutions with NestJS, PostgreSQL, and Prisma, focusing on clean architecture and dependable workflows.',
+    'He engineers full-stack solutions with NestJS, PostgreSQL, and Prisma, focusing on clean architecture and dependable workflows.',
     'Passionate about practical problem-solving, he develops software designed to serve local communities and everyday users.',
   ],
   contact: {

@@ -833,12 +833,66 @@ button {
   display: flex;
   justify-content: center;
   align-items: center;
-  padding: 0.5rem 0 1rem;
+  padding: 0.25rem 0 1rem;
 }
 
-.portrait-svg {
-  width: 205px;
-  height: 205px;
+.portrait-photo-frame {
+  position: relative;
+  width: 100%;
+  max-width: 248px;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: var(--radius-xs);
+  border: 1px solid rgba(255, 46, 76, 0.38);
+  background: var(--bg-canvas);
+}
+
+.portrait-photo-frame::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 58%, rgba(5, 5, 8, 0.72) 100%);
+  pointer-events: none;
+}
+
+.portrait-photo {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center 20%;
+  filter: contrast(1.04) saturate(0.95);
+  transition: transform var(--transition-med);
+}
+
+.portrait-card:hover .portrait-photo {
+  transform: scale(1.03);
+}
+
+.portrait-photo-tag {
+  position: absolute;
+  left: 0.6rem;
+  bottom: 0.6rem;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.2rem 0.5rem;
+  background: rgba(5, 5, 8, 0.85);
+  border: 1px solid var(--border-crisp);
+  border-radius: var(--radius-xs);
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.08em;
+  color: var(--text-main);
+}
+
+.portrait-tag-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent-red);
+  box-shadow: 0 0 8px var(--accent-red);
 }
 
 .portrait-footer {
