@@ -212,21 +212,4 @@ export const projectsData = [
     featured: false,
     category: 'Frontend',
   },
-  {
-    id: 'kitui-high-school-website',
-    code: 'SYS-13',
-    title: 'Kitui High School Website',
-    status: 'SHIPPED',
-    description:
-      'Responsive educational institution portal featuring announcements, staff directory, mobile navigation, and English/Kiswahili language switch.',
-    architecture:
-      'Semantic multi-section static architecture with client-side EN/SW translation map and accessible mobile navigation drawer.',
-    impact: 'Bilingual Institutional Portal',
-    completion: 100,
-    tags: ['HTML5', 'CSS3', 'JavaScript', 'Responsive Web'],
-    liveUrl: null,
-    githubUrl: 'https://github.com/alex-ships/kitui-high-school',
-    featured: false,
-    category: 'Frontend',
-  },
 ];
