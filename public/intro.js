@@ -8,14 +8,26 @@
   let finished = false;
   let soundStarted = false;
   let soundSkipped = false;
+  let speechQueued = false;
+  let speechStarted = false;
+  let welcomeUtterance;
   let audioContext;
   let soundMasterGain;
   let timer;
 
   if (reducedMotion) intro.classList.add('opening-intro--reduced');
 
+  const removeGestureListenersIfDone = () => {
+    const speechAvailable = window.speechSynthesis && window.SpeechSynthesisUtterance;
+    if (soundStarted && (!speechAvailable || speechStarted)) {
+      window.removeEventListener('pointerdown', handleSoundGesture);
+      window.removeEventListener('keydown', handleSoundGesture);
+    }
+  };
+
   const handleSoundGesture = () => {
     void startOpeningSound();
+    speakWelcome(true);
   };
 
   const startOpeningSound = async () => {
@@ -29,8 +41,7 @@
       if (soundStarted || audioContext.state !== 'running') return;
 
       soundStarted = true;
-      window.removeEventListener('pointerdown', handleSoundGesture);
-      window.removeEventListener('keydown', handleSoundGesture);
+      removeGestureListenersIfDone();
 
       const now = audioContext.currentTime;
       const soundLength = duration / 1000;
@@ -115,6 +126,48 @@
     }
   };
 
+  const speakWelcome = (fromGesture = false) => {
+    const speechEngine = window.speechSynthesis;
+    const Utterance = window.SpeechSynthesisUtterance;
+    if (!speechEngine || !Utterance || speechStarted) return;
+    if (speechQueued && !fromGesture) return;
+
+    try {
+      if (speechQueued) speechEngine.cancel();
+      speechQueued = true;
+      const utterance = new Utterance('Welcome to my portfolio website');
+      welcomeUtterance = utterance;
+      utterance.lang = 'en-GB';
+      utterance.rate = 0.92;
+      utterance.pitch = 1.04;
+      utterance.volume = reducedMotion ? 0.55 : 0.88;
+      const voices = speechEngine.getVoices?.() ?? [];
+      const voice =
+        voices.find((candidate) => candidate.lang?.toLowerCase().startsWith('en-gb')) ??
+        voices.find((candidate) => candidate.lang?.toLowerCase().startsWith('en')) ??
+        voices[0];
+      if (voice) utterance.voice = voice;
+      utterance.onstart = () => {
+        if (welcomeUtterance !== utterance) return;
+        speechStarted = true;
+        removeGestureListenersIfDone();
+      };
+      utterance.onend = () => {
+        if (welcomeUtterance !== utterance) return;
+        speechQueued = false;
+        speechStarted = true;
+        removeGestureListenersIfDone();
+      };
+      utterance.onerror = () => {
+        if (welcomeUtterance !== utterance) return;
+        speechQueued = false;
+      };
+      speechEngine.speak(utterance);
+    } catch {
+      speechQueued = false;
+    }
+  };
+
   const fadeOutOpeningSound = () => {
     soundSkipped = true;
     if (!soundStarted || !audioContext || !soundMasterGain) return;
@@ -131,7 +184,13 @@
 
   window.addEventListener('pointerdown', handleSoundGesture, { once: true });
   window.addEventListener('keydown', handleSoundGesture, { once: true });
+  if (typeof window.speechSynthesis?.addEventListener === 'function') {
+    window.speechSynthesis.addEventListener('voiceschanged', () => {
+      if (!speechStarted && window.speechSynthesis.getVoices().length) speakWelcome(true);
+    });
+  }
   void startOpeningSound();
+  speakWelcome();
 
   const finish = (wasSkipped = false) => {
     if (finished) return;
@@ -152,7 +211,10 @@
     }, fadeDuration);
   };
 
-  const skipIntro = () => finish(true);
+  const skipIntro = (event) => {
+    if (event.type === 'pointerdown') speakWelcome(true);
+    finish(true);
+  };
   window.addEventListener('keydown', skipIntro);
   intro.addEventListener('pointerdown', skipIntro);
   timer = window.setTimeout(() => finish(), duration);
