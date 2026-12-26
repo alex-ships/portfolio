@@ -12,14 +12,31 @@ import Contact from './components/Contact';
 import Footer from './components/Footer';
 
 export const App = () => {
-  const [introActive, setIntroActive] = useState(true);
+  const [introActive, setIntroActive] = useState(false);
   const [heroReady, setHeroReady] = useState(false);
+  const [openingIntroComplete, setOpeningIntroComplete] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('hero');
 
   useEffect(() => {
     document.documentElement.className = 'dark-theme';
   }, []);
+
+  useEffect(() => {
+    const handleOpeningIntroComplete = () => {
+      setOpeningIntroComplete(true);
+      setIntroActive(true);
+    };
+    window.addEventListener('opening-intro-complete', handleOpeningIntroComplete);
+
+    if (!document.getElementById('opening-intro')) handleOpeningIntroComplete();
+
+    return () => window.removeEventListener('opening-intro-complete', handleOpeningIntroComplete);
+  }, []);
+
+  useEffect(() => {
+    if (!introActive && openingIntroComplete) setHeroReady(true);
+  }, [introActive, openingIntroComplete]);
 
   // Active section scroll spy
   useEffect(() => {
@@ -62,7 +79,6 @@ export const App = () => {
 
   const handleIntroComplete = useCallback(() => {
     setIntroActive(false);
-    setHeroReady(true);
   }, []);
 
   const handleReplayIntro = useCallback(() => {

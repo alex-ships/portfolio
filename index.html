@@ -45,9 +45,22 @@
       href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap"
       rel="stylesheet"
     />
+    <link rel="stylesheet" href="/intro.css" />
   </head>
   <body>
+    <div class="opening-intro" id="opening-intro" role="presentation" aria-label="Portfolio introduction">
+      <div class="opening-intro__handle">Alex Mumina Ndolo</div>
+
+      <div class="opening-intro__laptop" aria-hidden="true">
+        <div class="opening-intro__screen">
+          <span class="opening-intro__ring"></span>
+          <span class="opening-intro__ring opening-intro__ring--outer"></span>
+        </div>
+        <div class="opening-intro__keyboard"></div>
+      </div>
+    </div>
     <div id="root"></div>
+    <script src="/intro.js"></script>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>
